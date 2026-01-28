@@ -235,6 +235,17 @@
         // ✅ ผูกปุ่มตรงนี้เท่านั้น
         document.getElementById("btn-calculate")
             .addEventListener("click", handleCalculate);
+        document.getElementById("btn-clear")
+            .addEventListener("click", handleClear);
+
+        function handleClear() {
+            document.getElementById("student-name").value = "";
+            document.getElementById("subject-name").value = "";
+            document.getElementById("midterm-score").value = "";
+            document.getElementById("final-score").value = "";
+            document.getElementById("assignment-score").value = "";
+            document.getElementById("result-container").style.display = "none";
+        }
 
     </script>
 </body>
