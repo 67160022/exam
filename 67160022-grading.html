@@ -208,23 +208,33 @@
             // บันทึกกลับลง localStorage (ต้องแปลงเป็น string)
             localStorage.setItem("studentData", JSON.stringify(studentData));
         }
-        saveToStorage({
-            name: "John",
-            subject: "JavaScript",
-            midterm: 80,
-            final: 90,
-            assignment: 70,
-            score: 82,
-            grade: "B",
-            status: "PASS"
-        });
-        console.log(
-            JSON.stringify(
-                JSON.parse(localStorage.getItem("studentData")),
-                null,
-                2
-            )
-        );
+        // saveToStorage({
+        //     name: "John",
+        //     subject: "JavaScript",
+        //     midterm: 80,
+        //     final: 90,
+        //     assignment: 70,
+        //     score: 82,
+        //     grade: "B",
+        //     status: "PASS"
+        // });
+        // console.log(
+        //     JSON.stringify(
+        //         JSON.parse(localStorage.getItem("studentData")),
+        //         null,
+        //         2
+        //     )
+        // );
+        function loadFromStorage() {
+            const data = localStorage.getItem("studentData");
+
+            if (data === null) {
+                return null;
+            }
+
+            return JSON.parse(data);
+        }
+        console.log(loadFromStorage());
 
 
 
