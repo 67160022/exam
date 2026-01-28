@@ -128,6 +128,8 @@
         <p>Final Grade: <span id="final-grade">-</span></p>
         <p>Status: <span id="pass-status">-</span></p>
     </div>
+    <h3>Load Previous Data</h3>
+    <div id="load-data"></div>
     <script>
         function validateScore(score) {
             if (score === "") return false;
@@ -232,9 +234,11 @@
             saveToStorage(data);
         }
 
-        // ✅ ผูกปุ่มตรงนี้เท่านั้น
+
         document.getElementById("btn-calculate")
             .addEventListener("click", handleCalculate);
+
+
         document.getElementById("btn-clear")
             .addEventListener("click", handleClear);
 
@@ -246,6 +250,24 @@
             document.getElementById("assignment-score").value = "";
             document.getElementById("result-container").style.display = "none";
         }
+        window.addEventListener("DOMContentLoaded", () => {
+            const data = loadFromStorage();
+            const container = document.getElementById("load-data");
+
+            if (data && data.length > 0) {
+                container.innerHTML = data.map((item, index) => `
+            <div>
+                <p><strong>${index + 1}. ${item.name}</strong></p>
+                <p>Subject: ${item.subject}</p>
+                <p>Score: ${item.score}</p>
+                <p>Grade: ${item.grade} (${item.status})</p>
+                <hr>
+            </div>
+        `).join("");
+            } else {
+                container.innerHTML = "<p>No data.</p>";
+            }
+        });
 
     </script>
 </body>
