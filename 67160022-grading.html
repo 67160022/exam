@@ -171,9 +171,21 @@
                 return "F";
             }
         }
-        console.log(getGrade(85));
-        console.log(getGrade(32));
-        console.log(getGrade(65));
+        // console.log(getGrade(85));
+        // console.log(getGrade(32));
+        // console.log(getGrade(65));
+
+        function getStatus(grade) {
+            if (grade === "F") {
+                return "FAIL";
+            } else {
+                return "PASS";
+            }
+        }
+        console.log(getStatus("B"));
+        console.log(getStatus("A"));
+        console.log(getStatus("F"));
+
 
 
 
