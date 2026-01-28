@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    h1 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+    }
+
+    .input-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px;
+        border-radius: 6px;
+    }
+
+    .input-row label {
+        width: 140px;
+    }
+
+    .input-row input {
+        border: 2px solid;
+        padding: 10px;
+        border-radius: 5px;
+        background-color: rgb(136, 182, 241);
+    }
+
+    .input-row input:focus {
+        background-color: #eef6ff;
+        border-color: rgb(3, 77, 189);
+        outline: none;
+    }
+
+    .button-group {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+        gap: 10px;
+    }
+
+    #btn-calculate {
+        background-color: blue;
+        color: white;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+        padding: 10px 16px;
+    }
+
+    #btn-clear {
+        background-color: grey;
+        color: white;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+        padding: 10px 16px;
+    }
+
+    button:disabled {
+        opacity: 0.5;
+    }
+
+    #result-container {
+        display: none;
+        background-color: bisque;
+        border-left: 4px #6f037e;
+        padding: 15px;
+        border-radius: 8px;
+    }
+</style>
+
+<body>
+    <!-- ช่อง input -->
+    <h1>โปรแกรมคำนวนเกรด</h1>
+    <div class="container">
+        <div class="input-row">
+            <label>ชื่อนักเรียน</label>
+            <input type="text" id="student-name">
+        </div>
+
+        <div class="input-row">
+            <label>ชื่อวิชา</label>
+            <input type="text" id="subject-name">
+        </div>
+
+        <div class="input-row">
+            <label>คะแนนกลางภาค</label>
+            <input type="text" id="midterm-score">
+        </div>
+
+        <div class="input-row">
+            <label>คะแนนปลายภาค</label>
+            <input type="text" id="final-score">
+        </div>
+
+        <div class="input-row">
+            <label>คะแนนการบ้าน</label>
+            <input type="text" id="assignment-score">
+        </div>
+    </div>
+
+    <!-- buttons -->
+    <div class="button-group">
+        <button id="btn-calculate">Calculate Grade</button>
+        <button id="btn-clear">Clear</button>
+    </div>
+
+    <!-- Result Section -->
+    <div id="result-container" style="display:none;">
+        <p>Total Score: <span id="total-score">0</span></p>
+        <p>Final Grade: <span id="final-grade">-</span></p>
+        <p>Status: <span id="pass-status">-</span></p>
+    </div>
+    <script>
+
+    </script>
+</body>
+
+</html>
