@@ -156,7 +156,26 @@
         function calculateScore(midterm, final, assignment) {
             return (midterm * 0.2) + (final * 0.5) + (assignment * 0.3);
         }
-        console.log(calculateScore(80, 90, 70));
+        // console.log(calculateScore(80, 90, 70));
+
+        function getGrade(score) {
+            if (score >= 80) {
+                return "A";
+            } else if (score >= 70) {
+                return "B";
+            } else if (score >= 60) {
+                return "C";
+            } else if (score >= 50) {
+                return "D";
+            } else {
+                return "F";
+            }
+        }
+        console.log(getGrade(85));
+        console.log(getGrade(32));
+        console.log(getGrade(65));
+
+
 
     </script>
 </body>
