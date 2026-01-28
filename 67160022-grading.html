@@ -16,6 +16,10 @@
         display: flex;
         flex-direction: column;
         gap: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        background-color: #eef6ff;
+        border-radius: 10px;
+
 
     }
 
@@ -182,9 +186,45 @@
                 return "PASS";
             }
         }
-        console.log(getStatus("B"));
-        console.log(getStatus("A"));
-        console.log(getStatus("F"));
+        // console.log(getStatus("B"));
+        // console.log(getStatus("A"));
+        // console.log(getStatus("F"));
+
+        function saveToStorage(data) {
+            // ดึงข้อมูลเดิมจาก localStorage
+            let studentData = localStorage.getItem("studentData");
+
+            // ถ้ายังไม่มีข้อมูล ให้สร้าง array ว่าง
+            if (studentData === null) {
+                studentData = [];
+            } else {
+                // แปลงจาก string เป็น array
+                studentData = JSON.parse(studentData);
+            }
+
+            // เพิ่มข้อมูลใหม่เข้าไปใน array
+            studentData.push(data);
+
+            // บันทึกกลับลง localStorage (ต้องแปลงเป็น string)
+            localStorage.setItem("studentData", JSON.stringify(studentData));
+        }
+        saveToStorage({
+            name: "John",
+            subject: "JavaScript",
+            midterm: 80,
+            final: 90,
+            assignment: 70,
+            score: 82,
+            grade: "B",
+            status: "PASS"
+        });
+        console.log(
+            JSON.stringify(
+                JSON.parse(localStorage.getItem("studentData")),
+                null,
+                2
+            )
+        );
 
 
 
